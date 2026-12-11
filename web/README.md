@@ -2,7 +2,7 @@
 
 Live site: https://bangladesh-route-planner.vercel.app
 
-66 places, 250 connections (bus / train / launch / flight). Choose From,
+66 places, 253 connections (bus / train / launch / flight). Choose From,
 Destination and Travel by, click Search Routes: Direct Bus first, then
 Direct Train, then Cheapest. Passenger count auto-calculates total fare.
 Dijkstra best route, DFS all routes, real highway/rail geometry on a
