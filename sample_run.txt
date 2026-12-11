@@ -1,0 +1,236 @@
+==============================================
+        Bangladesh Route Planner (C)
+  66 places - 250 connections - bus/train/
+  launch/flight - CSE 213 algorithms in C
+==============================================
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+--- Plan a trip ---
+From (number or name, 'list' = all places): Destination (number or name, 'list' = all places): Travel by: 0=All vehicles  1=Bus  2=Train  3=Launch  4=Flight
+Choose vehicle: Passengers (1-10): 
+Dhaka -> Khulna | Bus | 3 passengers
+Press Enter to Search Routes (or type B to go back): 
+=== Best route: Dhaka -> Khulna ===
+
+  [Direct Bus - Cheapest]
+  Dhaka -> Khulna
+  212 km | 5h 35m | 1 leg | Total fare Tk 2,400  (Tk 800 x 3 passengers)
+    1. Dhaka -> Khulna by Bus | 212 km | 5h 35m | Tk 800
+       Tungipara Express / Dola / Royal Tk 800
+       Schedule: Hourly, 06:00-23:00
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+--- Plan a trip ---
+From (number or name, 'list' = all places): Destination (number or name, 'list' = all places): Travel by: 0=All vehicles  1=Bus  2=Train  3=Launch  4=Flight
+Choose vehicle: Passengers (1-10): 
+Dhaka -> Kurigram | Bus | 1 passenger
+Press Enter to Search Routes (or type B to go back): 
+=== Best route: Dhaka -> Kurigram ===
+
+  [Direct Bus - Cheapest]
+  Dhaka -> Kurigram
+  373 km | 9h 49m | 1 leg | Total fare Tk 800
+    1. Dhaka -> Kurigram by Bus | 373 km | 9h 49m | Tk 800
+       Alangker Classic Tk 800 Non-AC | Tk 1,000 Econ AC | Tk 1,200 Business AC; Hanif / Nabil / Haque Tk 950 Non-AC
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+--- Fewest changes route (BFS) ---
+Breadth-first search finds the route with the minimum
+number of legs, so you change vehicle as rarely as possible.
+From (number or name, 'list' = all places): Destination (number or name, 'list' = all places): Travel by: 0=All vehicles  1=Bus  2=Train  3=Launch  4=Flight
+Choose vehicle: Passengers (1-10): 
+Dhaka -> Bandarban | All vehicles | 1 passenger
+Press Enter to Search Routes (or type B to go back): 
+=== Fewest changes (BFS): Dhaka -> Bandarban ===
+
+  [Fewest changes (BFS)]
+  Dhaka -> Bandarban
+  313 km | 8h 14m | 1 leg | Total fare Tk 850
+    1. Dhaka -> Bandarban by Bus | 313 km | 8h 14m | Tk 850
+       Tanvir -- Non-AC Tk 850 | Eco AC Tk 1,050 | Business Tk 1,350 | Sleeper Tk 1,550-1,950
+       Schedule: Frequent departures, day & night
+  1 leg = 0 changes. BFS guarantees no route uses fewer legs.
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+--- Minimum network (MST) ---
+Cheapest network of connections joining all 66 places.
+Edge weight = fare, all vehicles allowed.
+Algorithm: 1=Prim  2=Kruskal  3=Both: 
+Prim's algorithm:    65 edges, total Tk 9,936, 1 component
+Kruskal's algorithm: 65 edges, total Tk 9,936, 1 component
+Both algorithms agree on the minimum total. (The edge sets may differ when fares tie.)
+A spanning tree of 66 places has exactly 65 edges and no cycles.
+Show the full edge list? 1=Yes 0=No: 
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+--- Greedy trip under budget ---
+Start at Dhaka. Each step, greedily take the cheapest
+direct connection to an unvisited place within budget.
+Budget in Tk (1-50000): 
+=== Greedy tour from Dhaka, budget Tk 1000 ===
+  Start: Dhaka
+   1. Dhaka -> Narayanganj by Train | Tk 37 | spent Tk 37 of 1000
+   2. Narayanganj -> Munshiganj by Bus | Tk 80 | spent Tk 117 of 1000
+   3. Munshiganj -> Shariatpur by Bus | Tk 192 | spent Tk 309 of 1000
+   4. Shariatpur -> Madaripur by Bus | Tk 112 | spent Tk 421 of 1000
+   5. Madaripur -> Gopalganj by Bus | Tk 176 | spent Tk 597 of 1000
+   6. Gopalganj -> Faridpur by Bus | Tk 240 | spent Tk 837 of 1000
+   7. Faridpur -> Rajbari by Train | Tk 84 | spent Tk 921 of 1000
+
+  Visited 7 new places, spent Tk 921, 79 left, journey time 7h 53m.
+  Greedy is fast but not always best - a cheap hop can
+  strand you where every onward fare is high.
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+=== About: algorithm topics applied (CSE 213) ===
+Places are graph nodes (V = 66); connections are weighted
+edges (E = 250), weight = fare or time.
+
+1. Dijkstra's algorithm - menu 1 (cheapest), 5 (fastest),
+   3, 4, 6. Repeatedly finalise the closest unfinished
+   place and relax its edges. This O(V^2) version needs
+   no heap; with a binary heap it is O(E log V).
+2. DFS (depth-first search) - menu 2. Explores one route
+   fully before backtracking, listing every route up to
+   the maximum legs. O(V + E) to traverse; listing all
+   routes can grow exponentially with the leg limit.
+3. BFS (breadth-first search) - menu 9. Explores level
+   by level with a queue, so the first route found uses
+   the fewest legs/changes. O(V + E).
+4. Prim's algorithm (MST) - menu 10. Grows one tree by
+   always adding the cheapest edge leaving it. O(V^2)
+   here; O(E log V) with a heap.
+5. Kruskal's algorithm (MST) - menu 10. Sorts all edges
+   by fare and takes each edge that joins two different
+   groups (union-find cycle test). O(E log E), dominated
+   by sorting; union-find is almost O(1) per operation.
+6. Merge Sort - menu 2 orders DFS results. Divide,
+   conquer, merge. Always O(n log n), stable, O(n) extra
+   memory.
+7. Quick Sort - menus 3, 4, 7, 10 order fare lists (and
+   prepares place names for binary search). Partition
+   around a pivot. Average O(n log n), worst O(n^2).
+8. Binary Search - place chooser in every menu. Names
+   are sorted once, then each lookup halves the search
+   space: O(log n). Exact and prefix matches; partial
+   text falls back to a contains scan.
+9. Greedy algorithm - menu 11. Always take the cheapest
+   next hop within budget (nearest-cheapest tour).
+   O(V x E) here. Fast, but not guaranteed optimal -
+   unlike Dijkstra and the MST algorithms, whose greedy
+   choices are proven optimal.
+
+--- About the fares ---
+Real fares were checked on bdtickets, Golden Line
+(goldenlinebd.com), Rail.bd, S. Alam and Soudia
+(Nov-Dec 2026), and many bus fares are counter fares
+collected directly. Fares with a source tag are checked;
+the rest are estimates based on distance. Always confirm
+the price at the counter before you travel.
+
+Main menu:
+  1. Plan a trip
+  2. All routes explorer
+  3. Place explorer
+  4. Cheapest places from Dhaka (budget)
+  5. Fastest way
+  6. Compare two vehicles
+  7. Direct bus fare list from Dhaka
+  8. Search operator
+  9. Fewest changes route (BFS)
+ 10. Minimum network (MST: Prim + Kruskal)
+ 11. Greedy trip under budget
+ 12. Trip history
+ 13. About: algorithms & fare sources
+  0. Exit
+Choose: 
+Thank you. Safe journey!
